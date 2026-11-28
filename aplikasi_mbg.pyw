@@ -1,3 +1,4 @@
+cat << 'EOF' > aplikasi_mbg.pyw
 import os
 import re
 import tkinter as tk
@@ -132,7 +133,8 @@ def proses_file_excel(filepath, tgl_acuan):
         jk = jk_col if jk_col in ("L", "P") else (jk_nik or "")
         tgl_str = dob.strftime("%d/%m/%Y") if dob else ""
         usia_bln = f"{relativedelta(tgl_acuan, dob).years * 12 + relativedelta(tgl_acuan, dob).months} bulan" if dob else ""
-        balita_rows.append([str(idx), nama, tgl_str, usia_bln, jk, nik, str(row.sub_kategori).strip()])
+        nama_ortu = str(row.nama_ibu).strip() if "nama_ibu" in df.columns and pd.notna(row.nama_ibu) else ""
+        balita_rows.append([str(idx), nama, tgl_str, usia_bln, jk, nik, nama_ortu])
 
     # B. Data Penerima Manfaat Ibu Hamil
     hamil_rows = []
@@ -166,10 +168,10 @@ def proses_file_excel(filepath, tgl_acuan):
     buat_tabel_polos(
         doc,
         "A. DATA PENERIMA MANFAAT ANAK / BALITA",
-        ["No", "Nama Anak", "Tanggal Lahir", "Usia", "JK", "NIK", "Kategori"],
-        [Inches(0.4), Inches(1.8), Inches(1.0), Inches(0.8), Inches(0.4), Inches(1.5), Inches(1.1)],
+        ["No", "Nama Anak", "Tanggal Lahir", "Usia", "JK", "NIK", "Nama Orang Tua"],
+        [Inches(0.38), Inches(1.65), Inches(0.92), Inches(0.75), Inches(0.35), Inches(1.45), Inches(1.60)],
         balita_rows,
-        (0, 2, 3, 4, 5, 6)
+        (0, 2, 3, 4, 5)
     )
     buat_tabel_polos(
         doc,
@@ -190,7 +192,7 @@ def proses_file_excel(filepath, tgl_acuan):
 
     folder = os.path.dirname(filepath)
     nama_dasar = os.path.splitext(os.path.basename(filepath))[0]
-    output_path = os.path.join(folder, f"FORMULIR_MBG_{nama_dasar}.docx")
+    output_path = os.path.normpath(os.path.join(folder, f"FORMULIR_MBG_{nama_dasar}.docx"))
     doc.save(output_path)
     return output_path, len(balita_rows), len(hamil_rows), len(busui_rows)
 
@@ -250,13 +252,15 @@ class AplikasiMBG:
 
         try:
             out_path, jml_balita, jml_hamil, jml_busui = proses_file_excel(self.filepath, tgl_acuan)
+            total_penerima = jml_balita + jml_hamil + jml_busui
             self.lbl_status.config(text=f"Selesai! Tersimpan: {os.path.basename(out_path)}", fg="green")
             messagebox.showinfo(
                 "Berhasil",
                 f"Formulir Word berhasil dibuat!\n\n"
                 f"• Balita / Anak: {jml_balita} data\n"
                 f"• Ibu Hamil: {jml_hamil} data\n"
-                f"• Ibu Menyusui: {jml_busui} data\n\n"
+                f"• Ibu Menyusui: {jml_busui} data\n"
+                f"• Total Penerima Manfaat: {total_penerima} data\n\n"
                 f"Lokasi file:\n{out_path}"
             )
             if os.name == "nt":
@@ -268,3 +272,4 @@ if __name__ == "__main__":
     root = tk.Tk()
     app = AplikasiMBG(root)
     root.mainloop()
+EOF
