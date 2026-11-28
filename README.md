@@ -1,4 +1,3 @@
-cat << 'EOF' > README.md
 # generateFormulir Pendataan MBG Ibu Hamil, Balita dan Ibu Menyusui
 
 Aplikasi desktop berbasis Python untuk mengonversi dan mengelompokkan data template Excel Posyandu menjadi formulir Microsoft Word (`.docx`) tanpa warna yang siap salin untuk kategori:
@@ -11,4 +10,3 @@ Aplikasi desktop berbasis Python untuk mengonversi dan mengelompokkan data templ
 2. `source venv/Scripts/activate`
 3. `pip install -r requirements.txt`
 4. `python aplikasi_mbg.pyw`
-EOF
