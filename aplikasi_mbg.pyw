@@ -1,4 +1,3 @@
-cat << 'EOF' > aplikasi_mbg.pyw
 import os
 import re
 import tkinter as tk
@@ -272,4 +271,3 @@ if __name__ == "__main__":
     root = tk.Tk()
     app = AplikasiMBG(root)
     root.mainloop()
-EOF
