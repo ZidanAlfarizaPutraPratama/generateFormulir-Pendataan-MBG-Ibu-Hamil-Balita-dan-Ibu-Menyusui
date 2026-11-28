@@ -1,0 +1,6 @@
+cat << 'EOF' > requirements.txt
+pandas
+openpyxl
+python-docx
+python-dateutil
+EOF

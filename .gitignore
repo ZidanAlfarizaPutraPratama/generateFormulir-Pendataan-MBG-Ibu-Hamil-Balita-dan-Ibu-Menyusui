@@ -1,0 +1,10 @@
+cat << 'EOF' > .gitignore
+venv/
+*.xlsx
+*.xls
+*.docx
+dist/
+build/
+*.spec
+__pycache__/
+EOF
